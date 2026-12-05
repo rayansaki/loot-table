@@ -27,6 +27,20 @@ changes made elsewhere.
 
 The **Change account** button at the top right of the app switches to the other person's list.
 
+### Installing it as a phone app
+
+In Chrome on Android, open the site and pick **Add to home screen → Install**. It opens full screen,
+like any other app. Cloudflare Access can get in the way, because Chrome fetches the app's
+description and icons in the background, without your sign-in. Let those few files through:
+
+1. Cloudflare dashboard → **Zero Trust → Access → Applications → Add an application → Self-hosted**.
+2. Name it `Loot Table app files`. Add your domain once for each path: `manifest.webmanifest`,
+   `sw.js` and `icons/*`.
+3. Add a policy: action **Bypass**, include **Everyone**. Save.
+
+These files hold only the app's name, colours and icon, nothing from your lists. Access uses the
+most specific path, so the rest of the site still needs your sign-in.
+
 ## Your own series
 
 For a series Loot Table doesn't have: search for it, then **Can't find it? Add it as your own series**.
