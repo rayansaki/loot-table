@@ -10,17 +10,18 @@ import LibraryPage from "./pages/LibraryPage";
 import TierListPage from "./pages/TierListPage";
 import { isShareHash } from "./share";
 
+// The first page is the top bar's first link
 const PAGES = {
+  library: { label: "Library", Component: LibraryPage },
   tierlist: { label: "Tier list", Component: TierListPage },
   foryou: { label: "For you", Component: ForYouPage },
   community: { label: "Community", Component: CommunityPage },
-  library: { label: "Library", Component: LibraryPage },
 } as const;
 type PageId = keyof typeof PAGES;
 
 const pageFromHash = (): PageId => {
   const id = window.location.hash.replace("#/", "").split("/")[0] as PageId; // #/library/stats is the Library
-  return id in PAGES ? id : "tierlist";
+  return id in PAGES ? id : "library"; // opening the app with no page shows the Library
 };
 
 /** How fresh the data is */
@@ -57,7 +58,7 @@ export default function App() {
     <BoardProvider>
       <DrawerCtx.Provider value={setDrawer}>
         <header className="top">
-          <a className="brand" href="#/tierlist">
+          <a className="brand" href="#/library">
             <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={22} height={22} />
             Loot Table
           </a>
