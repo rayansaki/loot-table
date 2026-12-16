@@ -408,7 +408,7 @@ function QueueRow({ s, n, lib }: { s: LibSeries; n: number; lib: Library }) {
   return (
     <div
       ref={setNodeRef}
-      className="lib-row"
+      className="lib-row lib-qrow"
       style={{ transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.6 : 1, background: isDragging ? "var(--panel-2)" : undefined }}
     >
       <button type="button" className="lib-handle" aria-label={`Move ${s.title}`} {...attributes} {...listeners}>
@@ -433,11 +433,11 @@ function QueueRow({ s, n, lib }: { s: LibSeries; n: number; lib: Library }) {
         )}
       </div>
       {nb && (
-        <button type="button" className="lib-sm" onClick={() => startNext(s.key)}>
+        <button type="button" className="lib-sm lib-q-start" onClick={() => startNext(s.key)}>
           Start{done > 0 && s.kind !== "book" ? ` ${bookLabel(nb)}` : ""}
         </button>
       )}
-      <button type="button" className="lib-sm" aria-label={`Take ${s.title} out of Up next`} title="Take out of Up next" onClick={() => queueRemove(s.key)}>
+      <button type="button" className="lib-sm lib-q-x" aria-label={`Take ${s.title} out of Up next`} title="Take out of Up next" onClick={() => queueRemove(s.key)}>
         ✕
       </button>
     </div>
