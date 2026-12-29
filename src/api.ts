@@ -218,6 +218,12 @@ export const api = {
     };
   },
 
+  /** One of the dataset's series, picked by the caller; null when it has none that fits */
+  findWork: async (pick: (works: DataWork[]) => DataWork | null): Promise<Work | null> => {
+    const w = pick((await load()).data.works);
+    return w && toWork(w, tierOf().get(w.key) ?? null);
+  },
+
   board: async (): Promise<Board> => {
     const index = await load();
     const board: Board = { S: [], A: [], B: [], C: [], D: [], F: [], unplaced: [] };

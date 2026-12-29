@@ -3,6 +3,7 @@ import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalList
 import { CSS } from "@dnd-kit/utilities";
 import { useMemo, useState } from "react";
 import { useBoard } from "../../board";
+import { placement } from "../../library/tier";
 import {
   STATUS_LABEL,
   bookLabel,
@@ -475,7 +476,8 @@ function Wishlist({ lib }: { lib: Library }) {
 const FILTERS: (Status | "all")[] = ["all", "listening", "next", "partway", "caught", "finished", "wish"];
 
 function SeriesTable({ lib }: { lib: Library }) {
-  const { bucketOf } = useBoard();
+  const { board } = useBoard();
+  const tiers = useMemo(() => new Map(Object.values(lib.series).map((s) => [s.key, placement(s, board)?.bucket])), [lib, board]);
   const [filter, setFilter] = useState<Status | "all">("all");
   const [q, setQ] = useState("");
   const all = useMemo(
@@ -523,7 +525,7 @@ function SeriesTable({ lib }: { lib: Library }) {
             const books = counted(s);
             const done = books.filter((b) => b.finished).length;
             const listening = books.find(isListening);
-            const tier = bucketOf(s.key);
+            const tier = tiers.get(s.key);
             const t = tier && tier !== "unplaced" ? tier : null;
             return (
               <a key={s.key} className="lib-tr" href={seriesHref(s.key)}>
