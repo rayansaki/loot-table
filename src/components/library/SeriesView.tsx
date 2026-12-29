@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useBoard } from "../../board";
 import {
   STATUS_LABEL,
   UNDATED,
@@ -49,13 +48,12 @@ import {
   updateSeries,
 } from "../../library/store";
 import { Cover } from "../common";
+import TierPicker from "./TierPicker";
 
-const TIER_COLOUR: Record<string, string> = { S: "#ff7f7f", A: "#ffbf7f", B: "#ffdf7f", C: "#ffff7f", D: "#bfff7f", F: "#7fbfff" };
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export default function SeriesView({ lib, seriesKey }: { lib: Library; seriesKey: string }) {
   const s = lib.series[seriesKey];
-  const { bucketOf } = useBoard();
   const [editing, setEditing] = useState<string | null>(null);
   const [bad, setBad] = useState<{ id: string; text: string } | null>(null);
   const [refreshing, setRefreshing] = useState<"" | "busy" | "done" | string>("");
@@ -89,8 +87,6 @@ export default function SeriesView({ lib, seriesKey }: { lib: Library; seriesKey
   const nb = nextBook(s);
   const soon = upcoming(s)[0];
   const queued = lib.queue.includes(s.key);
-  const tier = bucketOf(s.key);
-  const t = tier && tier !== "unplaced" ? tier : null;
   const extras = s.books.filter((b) => b.extra).length;
   const isNew = lib.news.some((n) => n.key === s.key);
   const dated = books.filter((b) => hasDate(b.started) && hasDate(b.finished) && b.started! <= b.finished!);
@@ -169,12 +165,7 @@ export default function SeriesView({ lib, seriesKey }: { lib: Library; seriesKey
                 {s.wish ? "✓ On wishlist" : "Add to wishlist"}
               </button>
             )}
-            <a className="lib-btn" href="#/tierlist" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 14px", border: "1px solid var(--line)", borderRadius: 8, background: "var(--panel-2)", color: "var(--text)", textDecoration: "none", fontSize: 14 }}>
-              Tier
-              <span className="lib-tier" style={{ width: 22, height: 22, fontSize: 12, ...(t ? { background: TIER_COLOUR[t] } : { color: "var(--muted)" }) }}>
-                {t ?? "–"}
-              </span>
-            </a>
+            <TierPicker key={s.key} s={s} />
           </div>
         </div>
       </section>
